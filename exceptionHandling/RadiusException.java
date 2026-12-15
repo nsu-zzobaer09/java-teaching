@@ -60,6 +60,8 @@ public class RadiusException {
 
         }catch(Exception e){
             System.out.println(e);
+        }finally{
+            System.out.println("Executes Finally");
         }
     
         c1.getObject();
