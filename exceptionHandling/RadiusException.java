@@ -1,5 +1,12 @@
 package exceptionHandling;
 
+class InvalidRadiusException extends Exception{
+    InvalidRadiusException(String msg){
+        super(msg);
+    }
+}
+
+
 class Circle{
 
     private double radius=1;
@@ -9,10 +16,10 @@ class Circle{
         return radius;
     }
 
-    public void setRadius(double radius) throws IllegalArgumentException {
+    public void setRadius(double radius) throws InvalidRadiusException {
         
         if(radius >=0) this.radius = radius;
-        else throw new IllegalArgumentException("Radius cant be negative");
+        else throw new InvalidRadiusException("Radius cant be negative");
     }
 
     public String getColor() {
@@ -23,7 +30,7 @@ class Circle{
         this.color = color;
     }
 
-    public void creatObject(String color, double radius) throws IllegalArgumentException{
+    public void creatObject(String color, double radius) throws InvalidRadiusException{
         setRadius(radius);
         setColor(color);
     }
